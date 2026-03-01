@@ -1,0 +1,12 @@
+export const getFilterYear = () => document.getElementById('filter-year');
+export const getFilterDoors = () => document.getElementById('filter-doors');
+export const getFilterColor = () => document.getElementById('filter-color');
+export const getFilterGearbox = () => document.getElementById('filter-gearbox');
+export const getFilterMinPrice = () => document.getElementById('filter-min-price');
+export const getFilterMaxPrice = () => document.getElementById('filter-max-price');
+export const getCarGrid = () => document.getElementById('car-grid');
+export const getResultCount = () => document.getElementById('result-count');
+export const getThemeToggle = () => document.getElementById('theme-toggle');
+export const getResetBtn = () => document.getElementById('reset-filters');
+export const getEmptyState = () => document.getElementById('empty-state');
+export const getBackToTopBtn = () => document.getElementById('back-to-top');

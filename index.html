@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador de Autos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect x=%222%22 y=%2212%22 width=%2228%22 height=%228%22 rx=%223%22 fill=%22%236366f1%22 opacity=%220.9%22/><rect x=%228%22 y=%228%22 width=%2216%22 height=%224%22 rx=%222%22 fill=%22%236366f1%22 opacity=%220.7%22/><circle cx=%2210%22 cy=%2224%22 r=%224%22 fill=%22%231f2937%22/><circle cx=%2222%22 cy=%2224%22 r=%224%22 fill=%22%231f2937%22/><circle cx=%2210%22 cy=%2224%22 r=%221.5%22 fill=%22%234b5563%22/><circle cx=%2222%22 cy=%2224%22 r=%221.5%22 fill=%22%234b5563%22/><rect x=%2218%22 y=%2210%22 width=%226%22 height=%223%22 rx=%221%22 fill=%22%231f2937%22 opacity=%220.5%22/></svg>" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 17h14M5 17l2-8h10l2 8M7 9V7a2 2 0 012-2h6a2 2 0 012 2v2"/>
+          <circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/>
+        </svg>
+        <h1>Buscador de Autos</h1>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema">
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+      </button>
+    </div>
+    <div class="particles">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="filters-panel">
+      <div class="filters-header">
+        <h2>Filtros</h2>
+        <button id="reset-filters" class="reset-btn" aria-label="Limpiar filtros">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          Limpiar
+        </button>
+      </div>
+      
+      <div class="filter-group">
+        <label for="filter-year">Año</label>
+        <select id="filter-year" class="filter-select">
+          <option value="all">Todos los años</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+          <option value="2021">2021</option>
+          <option value="2020">2020</option>
+          <option value="2019">2019</option>
+          <option value="2018">2018</option>
+          <option value="2017">2017</option>
+          <option value="2016">2016</option>
+          <option value="2015">2015</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-doors">Puertas</label>
+        <select id="filter-doors" class="filter-select">
+          <option value="all">Todas las puertas</option>
+          <option value="2">2 puertas</option>
+          <option value="3">3 puertas</option>
+          <option value="4">4 puertas</option>
+          <option value="5">5 puertas</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-color">Color</label>
+        <select id="filter-color" class="filter-select">
+          <option value="all">Todos los colores</option>
+          <option value="blanco">Blanco</option>
+          <option value="negro">Negro</option>
+          <option value="rojo">Rojo</option>
+          <option value="azul">Azul</option>
+          <option value="gris">Gris</option>
+          <option value="plateado">Plateado</option>
+          <option value="verde">Verde</option>
+          <option value="amarillo">Amarillo</option>
+          <option value="naranja">Naranja</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-gearbox">Caja de cambios</label>
+        <select id="filter-gearbox" class="filter-select">
+          <option value="all">Todas las cajas</option>
+          <option value="manual">Manual</option>
+          <option value="automática">Automática</option>
+          <option value="CVT">CVT</option>
+          <option value="doble embrague">Doble Embrague</option>
+        </select>
+       </div>
+
+       <div class="filter-group">
+         <label for="filter-min-price">Precio mínimo (USD)</label>
+         <input type="number" id="filter-min-price" class="filter-input" min="0" max="100000" step="1000" placeholder="0">
+       </div>
+
+       <div class="filter-group">
+         <label for="filter-max-price">Precio máximo (USD)</label>
+         <input type="number" id="filter-max-price" class="filter-input" min="0" max="100000" step="1000" placeholder="100000">
+       </div>
+     </aside>
+
+    <section class="results-section">
+      <div class="results-header">
+        <div id="result-count" class="result-count">
+          <span class="count-number">0</span> de <span class="count-total">0</span> autos
+        </div>
+      </div>
+      
+      <div id="car-grid" class="car-grid">
+      </div>
+    </section>
+  </main>
+
+  <div id="empty-state" class="empty-state hidden">
+    <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="2" stroke-dasharray="8 4" opacity="0.3"/>
+      <path d="M35 75h50M45 55l-10 15h40l-10-15M55 40h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+      <circle cx="45" cy="80" r="6" stroke="currentColor" stroke-width="2" opacity="0.4"/>
+      <circle cx="75" cy="80" r="6" stroke="currentColor" stroke-width="2" opacity="0.4"/>
+    </svg>
+    <h3>No se encontraron autos</h3>
+    <p>Intenta con otros filtros o limpia la búsqueda</p>
+  </div>
+
+  <button id="back-to-top" class="back-to-top" aria-label="Volver arriba">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
